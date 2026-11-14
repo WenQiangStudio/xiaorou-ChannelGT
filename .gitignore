@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 环境与日志
+.env
+*.log
+.DS_Store
+
+# 运行时产物（保留目录本身，忽略内容）
+outputs/*
+!outputs/.gitkeep
+memory/*
+!memory/.gitkeep
+
+# 编辑器
+.vscode/
+.idea/

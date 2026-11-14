@@ -1,0 +1,95 @@
+{
+  "persona_file": "persona/system_prompt.md",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_model_7b": "Qwen/Qwen2.5-7B-Instruct",
+  "max_seq_length": 1536,
+  "data": {
+    "seed": "data/seed_sft.jsonl",
+    "train": "data/train.jsonl",
+    "dev": "data/dev.jsonl",
+    "dev_ratio": 0.1,
+    "min_chars": 8
+  },
+  "train": {
+    "output_dir": "outputs/xiaorou-lora",
+    "epochs": 3,
+    "lr": 0.0002,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "load_in_4bit": true,
+    "gradient_checkpointing": true,
+    "seed": 42
+  },
+  "infer": {
+    "max_new_tokens": 1024,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "repetition_penalty": 1.05
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "model_name": "xiaorou"
+  },
+  "base_model_coder": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "base_model_coder_7b": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "dpo": {
+    "output_dir": "outputs/xiaorou-dpo",
+    "beta": 0.1,
+    "epochs": 1,
+    "lr": 1e-05,
+    "grad_accum": 8
+  },
+  "memory": {
+    "path": "memory/memory.db",
+    "max_items": 500,
+    "topk": 3,
+    "auto_extract": true
+  },
+  "profiles": {
+    "tiny": {
+      "ram_gb": 8,
+      "load_in_4bit": false,
+      "max_seq_length": 512,
+      "note": "跑不动本地模型，用 --backend api"
+    },
+    "cpu": {
+      "ram_gb": 16,
+      "load_in_4bit": false,
+      "max_seq_length": 1024,
+      "note": "CPU 推理，慢但可用"
+    },
+    "gpu-8g": {
+      "vram_gb": 8,
+      "load_in_4bit": true,
+      "max_seq_length": 1536,
+      "note": "1.5B 训练 + 推理"
+    },
+    "gpu-16g": {
+      "vram_gb": 16,
+      "load_in_4bit": true,
+      "max_seq_length": 1536,
+      "note": "7B 推理，1.5B 可训练"
+    },
+    "gpu-24g": {
+      "vram_gb": 24,
+      "load_in_4bit": true,
+      "max_seq_length": 2048,
+      "note": "7B QLoRA 训练"
+    }
+  }
+}
