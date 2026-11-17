@@ -2,6 +2,14 @@
 
 > 学习与代码助手 AI。手机、电脑全平台离线运行，最终产物为多档位 `.gguf`。
 
+> [!IMPORTANT]
+> **「小柔 Channel 至尊版 Ultimate Edition」已转为私有，暂不开放。**
+>
+> 原因：当前完成度还不够，先把该补的补完再放出去。
+> 详见公告 → [Issue #1](https://github.com/WenQiangStudio/xiaorou-ChannelGT/issues/1)
+>
+> 本仓库（ChannelGT）不受影响，继续公开维护。
+
 一个能真正跑起来的助手。底座用 Qwen2.5（或代码专精版 Qwen2.5-Coder），通过 QLoRA 微调出「小柔」的说话方式和做事方式：**平实直接、不会就直说、讲题拆步骤、写代码先问清环境、不整篇代写作业**。
 
 不是角色扮演，没有设定、没有口头禅。就是一个说话不绕弯的人。
